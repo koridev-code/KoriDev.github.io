@@ -21,10 +21,29 @@
       line-height: 1.6;
     }
     header {
-      padding: 2.5rem 1rem;
+      position: relative;
+      padding: 3.5rem 1.5rem 2.5rem;
       text-align: center;
       background: linear-gradient(135deg, #ff44ef, #00ff1a);
       color: #000000;
+    }
+    .lang-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: #1f1c23;
+      color: #00ffd5;
+      border: 2px solid #00ffd5;
+      border-radius: 6px;
+      padding: 0.5rem 0.9rem;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.7rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lang-btn:hover {
+      background: #00ffd5;
+      color: #1f1c23;
     }
     header h1 {
       margin: 0;
@@ -74,6 +93,30 @@
       font-size: 0.9rem;
       font-weight: bold;
     }
+    .art-card {
+      background: #292530;
+      border: 2px solid #6a00ff;
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .art-btn {
+      display: inline-block;
+      background: #6a00ff;
+      color: #ffffff;
+      padding: 0.7rem 1.2rem;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .art-btn:hover {
+      background: #8833ff;
+      text-decoration: none;
+      transform: translateY(-2px);
+    }
     ul {
       padding-left: 1.2rem;
     }
@@ -98,13 +141,14 @@
 </head>
 <body>
   <header>
+    <button id="lang-toggle" class="lang-btn" aria-label="Cambiar idioma">EN</button>
     <h1>Axel Rosas</h1>
-    <p>Desarrollador de Videojuegos Indie</p>
+    <p data-i18n="subtitle">Desarrollador de Videojuegos Indie & Creativo Multidisciplinario</p>
   </header>
 
   <main>
     <section>
-      <h2>Perfil</h2>
+      <h2 data-i18n="profile_title">Perfil</h2>
       <div class="perfil-container">
         <img 
           src="https://i.postimg.cc/QCKdvdFg/1754618057109.png"
@@ -112,34 +156,41 @@
           width="180"
           class="avatar"
         >
-        <p style="flex: 1; min-width: 250px;">
-          Desarrollador indie enfocado en videojuegos 2D. Experiencia
-          creando mecánicas, prototipos rápidos y proyectos pequeños con Godot.
-          Interés fuerte en diseño de sistemas y gameplay.
-        </p>
+        <div style="flex: 1; min-width: 250px;">
+          <p data-i18n="profile_p1">
+            Estudiante de Ingeniería en Desarrollo de Videojuegos y Tecnologías Inmersivas en Hybridge, 
+            con un enfoque principal en el desarrollo indie, diseño de sistemas, gameplay y prototipado rápido en Godot.
+          </p>
+          <p data-i18n="profile_p2">
+            Cuento con un perfil multidisciplinario que integra programación, diseño de mecánicas, arte digital 
+            y escultura 3D, permitiéndome abordar la creación de videojuegos desde la conceptualización visual 
+            hasta la implementación técnica.
+          </p>
+        </div>
       </div>
     </section>
 
     <section>
-      <h2>Habilidades</h2>
+      <h2 data-i18n="skills_title">Habilidades</h2>
       <div class="skills">
         <span>Godot Engine</span>
         <span>GDScript</span>
-        <span>HTML</span>
-        <span>CSS</span>
-        <span>JavaScript</span>
-        <span>Python</span>
         <span>Game Design</span>
+        <span>C# / Unity</span>
+        <span>HTML / CSS / JS</span>
+        <span>Python</span>
+        <span data-i18n="skill_art">Arte Digital & Concept Art</span>
+        <span data-i18n="skill_3d">Escultura & Modelado 3D</span>
       </div>
     </section>
 
     <section>
-      <h2>Proyectos</h2>
+      <h2 data-i18n="projects_title">Proyectos de Videojuegos</h2>
       <ul>
         <li>
-          <p>
-            <strong>CatBoing – Juego de Game Jam:</strong> Desarrollo de juego completo en una semana
-            junto a un artista.
+          <p data-i18n="catboing_desc">
+            <strong>CatBoing – Juego de Game Jam:</strong> Desarrollo de un videojuego completo en una semana 
+            en colaboración con un artista, enfocado en mecánicas ágiles y game feel.
           </p>
           <a href="https://kokoridev7w7.itch.io/catboing" target="_blank" rel="noopener noreferrer"> 
             <img 
@@ -154,14 +205,86 @@
     </section>
 
     <section>
-      <h2>Contacto</h2>
+      <h2 data-i18n="art_title">Portafolio Artístico</h2>
+      <div class="art-card">
+        <p style="margin: 0;" data-i18n="art_desc">
+          Explora mi trabajo visual fuera del código: ilustración digital, diseño de personajes, 
+          concept art y piezas de escultura 3D creadas para complementar mis proyectos interactivos.
+        </p>
+        <a href="https://www.artstation.com/kori7w7" target="_blank" rel="noopener noreferrer" class="art-btn" data-i18n="art_btn">
+          Ver Portafolio en ArtStation →
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-i18n="contact_title">Contacto</h2>
       <p>Email: <a href="mailto:kokoridev@gmail.com">kokoridev@gmail.com</a></p>
       <p>GitHub: <a href="https://github.com/koridev-code" target="_blank" rel="noopener noreferrer">github.com/koridev-code</a></p>
+      <p>ArtStation: <a href="https://www.artstation.com/kori7w7" target="_blank" rel="noopener noreferrer">artstation.com/kori7w7</a></p>
     </section>
   </main>
 
-  <footer>
+  <footer data-i18n="footer_text">
     © 2026 Axel Rosas – Currículum Web
   </footer>
+
+  <script>
+    const translations = {
+      es: {
+        page_title: "Currículum | Axel Rosas",
+        btn_label: "EN",
+        subtitle: "Desarrollador de Videojuegos Indie & Creativo Multidisciplinario",
+        profile_title: "Perfil",
+        profile_p1: "Estudiante de Ingeniería en Desarrollo de Videojuegos y Tecnologías Inmersivas en Hybridge, con un enfoque principal en el desarrollo indie, diseño de sistemas, gameplay y prototipado rápido en Godot.",
+        profile_p2: "Cuento con un perfil multidisciplinario que integra programación, diseño de mecánicas, arte digital y escultura 3D, permitiéndome abordar la creación de videojuegos desde la conceptualización visual hasta la implementación técnica.",
+        skills_title: "Habilidades",
+        skill_art: "Arte Digital & Concept Art",
+        skill_3d: "Escultura & Modelado 3D",
+        projects_title: "Proyectos de Videojuegos",
+        catboing_desc: "<strong>CatBoing – Juego de Game Jam:</strong> Desarrollo de un videojuego completo en una semana en colaboración con un artista, enfocado en mecánicas ágiles y game feel.",
+        art_title: "Portafolio Artístico",
+        art_desc: "Explora mi trabajo visual fuera del código: ilustración digital, diseño de personajes, concept art y piezas de escultura 3D creadas para complementar mis proyectos interactivos.",
+        art_btn: "Ver Portafolio en ArtStation →",
+        contact_title: "Contacto",
+        footer_text: "© 2026 Axel Rosas – Currículum Web"
+      },
+      en: {
+        page_title: "Resume | Axel Rosas",
+        btn_label: "ES",
+        subtitle: "Indie Game Developer & Multidisciplinary Creative",
+        profile_title: "Profile",
+        profile_p1: "Video Game Development and Immersive Technologies Engineering student at Hybridge, primarily focused on indie game development, systems design, gameplay programming, and rapid prototyping in Godot.",
+        profile_p2: "I bring a multidisciplinary profile combining programming, mechanics design, digital art, and 3D sculpting—allowing me to build games from early visual conceptualization through technical implementation.",
+        skills_title: "Skills",
+        skill_art: "Digital Art & Concept Art",
+        skill_3d: "3D Sculpting & Modeling",
+        projects_title: "Game Projects",
+        catboing_desc: "<strong>CatBoing – Game Jam Entry:</strong> Developed a complete game in one week alongside an artist, focusing on responsive mechanics and game feel.",
+        art_title: "Art Portfolio",
+        art_desc: "Explore my visual work beyond code: digital illustration, character design, concept art, and 3D sculpting pieces created to support my interactive projects.",
+        art_btn: "View ArtStation Portfolio →",
+        contact_title: "Contact",
+        footer_text: "© 2026 Axel Rosas – Web Resume"
+      }
+    };
+
+    let currentLang = "es";
+    const toggleBtn = document.getElementById("lang-toggle");
+
+    toggleBtn.addEventListener("click", () => {
+      currentLang = currentLang === "es" ? "en" : "es";
+      document.documentElement.lang = currentLang;
+      document.title = translations[currentLang].page_title;
+      toggleBtn.textContent = translations[currentLang].btn_label;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[currentLang][key]) {
+          el.innerHTML = translations[currentLang][key];
+        }
+      });
+    });
+  </script>
 </body>
 </html>
