@@ -1,36 +1,39 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Currículum | Axel Rosas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+
   <style>
     h1, h2 {
-      font-family: 'Press start 2P', monospace;
+      font-family: 'Press Start 2P', monospace;
+      line-height: 1.4;
     }
     body {
       font-family: 'Inter', Helvetica, sans-serif;
       margin: 0;
       background: #1f1c23;
       color: #eaeaea;
+      line-height: 1.6;
     }
     header {
-      padding: 2rem;
+      padding: 2.5rem 1rem;
       text-align: center;
       background: linear-gradient(135deg, #ff44ef, #00ff1a);
       color: #000000;
     }
     header h1 {
       margin: 0;
-      font-size: 2.5rem;
+      font-size: 2rem;
     }
     header p {
-      margin-top: 0.5rem;
-      font-size: 1.2rem;
+      margin-top: 0.8rem;
+      font-size: 1.1rem;
+      font-weight: bold;
     }
     main {
       max-width: 900px;
@@ -41,29 +44,56 @@
       margin-bottom: 2.5rem;
     }
     h2 {
+      font-size: 1.2rem;
       border-left: 5px solid #6a00ff;
       padding-left: 0.75rem;
-      margin-bottom: 1rem;
+      margin-bottom: 1.2rem;
     }
-    ul {
-      padding-left: 1.2rem;
+    .perfil-container {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .avatar, .project-img {
+      border-radius: 12px;
+      border: 4px solid #4a5568;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .project-img:hover {
+      transform: scale(1.03);
+      border-color: #00ffd5;
     }
     .skills span {
       display: inline-block;
       background: #ad43c2;
-      padding: 0.4rem 0.7rem;
-      margin: 0.3rem;
+      padding: 0.4rem 0.8rem;
+      margin: 0.3rem 0.3rem 0.3rem 0;
       border-radius: 6px;
       font-size: 0.9rem;
+      font-weight: bold;
+    }
+    ul {
+      padding-left: 1.2rem;
+    }
+    li {
+      margin-bottom: 1rem;
     }
     footer {
       text-align: center;
-      padding: 1rem;
+      padding: 1.5rem;
       background: #111;
       font-size: 0.9rem;
       color: #888;
     }
-    a { color: #00ffd5; text-decoration: none; }
+    a {
+      color: #00ffd5;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
   </style>
 </head>
 <body>
@@ -75,17 +105,19 @@
   <main>
     <section>
       <h2>Perfil</h2>
-      <img 
-        src= https://i.postimg.cc/QCKdvdFg/1754618057109.png
-        alt="Foto Perfil"
-        width="200"
-        style="border-radius: 12px; border: 4px solid #4a5568; box-shadow: 0 4px 6px rgba(0,0,0,0.3);"
-      >
-      <p>
-        Desarrollador indie enfocado en videojuegos 2D. Experiencia
-        creando mecánicas, prototipos rápidos y proyectos pequeños con Godot.
-        Interés fuerte en diseño de sistemas y gameplay.
-      </p>
+      <div class="perfil-container">
+        <img 
+          src="https://i.postimg.cc/QCKdvdFg/1754618057109.png"
+          alt="Foto de perfil de Axel Rosas"
+          width="180"
+          class="avatar"
+        >
+        <p style="flex: 1; min-width: 250px;">
+          Desarrollador indie enfocado en videojuegos 2D. Experiencia
+          creando mecánicas, prototipos rápidos y proyectos pequeños con Godot.
+          Interés fuerte en diseño de sistemas y gameplay.
+        </p>
+      </div>
     </section>
 
     <section>
@@ -105,30 +137,31 @@
       <h2>Proyectos</h2>
       <ul>
         <li>
-          <strong>CatBoing - juego de Game Jam</strong> – Desarrollo de juego completo en una semana
-          junto a un artista.
+          <p>
+            <strong>CatBoing – Juego de Game Jam:</strong> Desarrollo de juego completo en una semana
+            junto a un artista.
+          </p>
+          <a href="https://kokoridev7w7.itch.io/catboing" target="_blank" rel="noopener noreferrer"> 
+            <img 
+              src="https://img.itch.zone/aW1nLzI0NTQzNjM4LnBuZw==/315x250%23c/K0eT6J.png"
+              alt="Captura de pantalla de CatBoing"
+              width="240"
+              class="project-img"
+            >
+          </a>
         </li>
-        <p> </p>
-        <a href="https://kokoridev7w7.itch.io/catboing"> 
-          <img 
-            src= https://img.itch.zone/aW1nLzI0NTQzNjM4LnBuZw==/315x250%23c/K0eT6J.png
-            alt="Foto CatBoing"
-            width="200"
-            style="border-radius: 12px; border: 4px solid #4a5568; box-shadow: 0 4px 6px rgba(0,0,0,0.3);"
-          >
-        </a>
       </ul>
     </section>
 
     <section>
       <h2>Contacto</h2>
-      <p>Email: kokoridev@gmail.com</p>
-      <p>GitHub: <a href="#">https://github.com/koridev-code</a></p>
+      <p>Email: <a href="mailto:kokoridev@gmail.com">kokoridev@gmail.com</a></p>
+      <p>GitHub: <a href="https://github.com/koridev-code" target="_blank" rel="noopener noreferrer">github.com/koridev-code</a></p>
     </section>
   </main>
 
   <footer>
-    © 2026 Axel – Currículum Web
+    © 2026 Axel Rosas – Currículum Web
   </footer>
 </body>
 </html>
